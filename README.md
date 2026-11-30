@@ -8,6 +8,8 @@ jonnity ([Github](https://github.com/jonnity), [X](https://x.com/jonnied_man), [
 
 <https://jonnity.com>で公開しています。
 
+サイトの更新は[公開手順](docs/publish.md)に沿って行います。
+
 ## 技術スタック
 
 * Next.js (SSG)
