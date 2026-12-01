@@ -44,9 +44,7 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
       </head>
-      <body
-        className={`${inter.className} grid w-full bg-cover bg-fixed bg-repeat-y portrait:bg-[url(/bg-ant-nest_portrait.webp)] landscape:bg-[url(/bg-ant-nest_landscape.webp)]`}
-      >
+      <body className={`${inter.className} site-background grid w-full`}>
         <header className="sticky top-0 z-30 flex h-12 w-full justify-center bg-orange-200 px-4 md:h-16">
           <div className="flex h-full w-full justify-between">
             <Link href="/" className="relative block h-full w-fit">
@@ -121,7 +119,7 @@ export default function RootLayout({
           </div>
         </div>
         <footer className="flex place-content-center">
-          <div className="flex w-fit flex-col items-center self-center rounded-lg bg-gray-100 bg-opacity-75 px-2 text-sm text-gray-800">
+          <div className="flex w-fit flex-col items-center self-center rounded-lg bg-gray-100/75 px-2 text-sm text-gray-800">
             <a href="/profile" className="hover:underline">
               Privacy Policy
             </a>

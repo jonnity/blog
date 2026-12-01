@@ -6,7 +6,7 @@ export type GridPageContainerProps = {
 };
 
 const baseClassName =
-  "contents-base my-2 grid w-[368px] grid-cols-1 flex-col gap-2 p-4 md:w-[752px] md:grid-cols-2 md:border-t lg:w-[960px]";
+  "contents-base my-2 grid w-[368px] grid-cols-1 flex-col gap-2 p-4 md:w-[752px] md:grid-cols-2 md:border-t md:border-gray-200 lg:w-[960px]";
 
 export const GridPageContainer: React.FC<GridPageContainerProps> = ({
   children,
