@@ -1,23 +1,74 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss" source(none);
 
-/* Additional vertical padding used by kbd tag. */
-.py-05 {
-  padding-top: 0.125rem;
-  padding-bottom: 0.125rem;
+@source "../**/*.{js,ts,jsx,tsx,mdx}";
+
+@theme {
+  /* Keep the v3 sRGB palette used by the site. */
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+  --color-zinc-50: #fafafa;
+  --color-orange-200: #fed7aa;
+  --color-orange-300: #fdba74;
+  --color-orange-600: #ea580c;
+  --color-blue-100: #dbeafe;
+  --color-blue-600: #2563eb;
+  --color-blue-700: #1d4ed8;
+  --color-green-100: #dcfce7;
+  --color-red-100: #fee2e2;
+  --color-monokai-filename-bg: #1d1e1a;
+  --color-monokai-filename-text: #dde5dd;
+
+  /* Keep the v3 line box sizes across browsers. */
+  --text-xs--line-height: 1rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl--line-height: 2.25rem;
+  --text-4xl--line-height: 2.5rem;
+}
+
+/* Preserve v3 hover and native control styles. */
+@custom-variant hover (&:hover);
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  select {
+    background-color: revert-layer;
+  }
+
+  hr {
+    @apply border-gray-200;
+  }
+}
+
+/* Next.js sets an unlayered body background on its 404 page. */
+.site-background {
+  @apply bg-cover bg-fixed bg-repeat-y portrait:bg-[url(/bg-ant-nest_portrait.webp)] landscape:bg-[url(/bg-ant-nest_landscape.webp)];
 }
 
 .entry-base {
-  @apply break-words leading-normal text-gray-900;
+  @apply leading-normal break-words text-gray-900;
 }
 
 .entry-base > p {
-  @apply mb-2 mt-0 indent-4;
+  @apply mt-0 mb-2 indent-4;
 }
 
 .entry-base > * + * {
-  @apply mb-2 mt-0;
+  @apply mt-0 mb-2;
 }
 
 .entry-base li + li {
@@ -41,39 +92,39 @@
 }
 
 .entry-base h1 {
-  @apply mb-4 mt-6 border-b pb-2 text-4xl font-semibold leading-tight;
+  @apply mt-6 mb-4 border-b border-gray-200 pb-2 text-4xl leading-tight font-semibold;
 }
 
 .entry-base h2 {
-  @apply mb-4 mt-6 border-b pb-2 text-2xl font-semibold leading-tight;
+  @apply mt-6 mb-4 border-b border-gray-200 pb-2 text-2xl leading-tight font-semibold;
 }
 
 .entry-base h3 {
-  @apply mb-4 mt-6 text-lg font-semibold leading-snug;
+  @apply mt-6 mb-4 text-lg leading-snug font-semibold;
 }
 
 .entry-base h4 {
-  @apply mb-4 mt-6 text-base font-semibold leading-none;
+  @apply mt-6 mb-4 text-base leading-none font-semibold;
 }
 
 .entry-base h5 {
-  @apply mb-4 mt-6 text-sm font-semibold leading-tight;
+  @apply mt-6 mb-4 text-sm leading-tight font-semibold;
 }
 
 .entry-base h6 {
-  @apply mb-4 mt-6 text-sm font-semibold leading-tight text-gray-600;
+  @apply mt-6 mb-4 text-sm leading-tight font-semibold text-gray-600;
 }
 
 .entry-base blockquote {
-  @apply border-l-4 border-gray-300 pl-4 pr-4 text-base text-gray-600;
+  @apply border-l-4 border-gray-300 pr-4 pl-4 text-base text-gray-600;
 }
 
 .entry-base code {
-  @apply py-05 inline rounded bg-gray-200 px-1 font-mono text-sm;
+  @apply inline rounded-sm bg-gray-200 px-1 py-0.5 font-mono text-sm;
 }
 
 .entry-base pre {
-  @apply rounded bg-gray-100 p-4;
+  @apply rounded-sm bg-gray-100 p-4;
 }
 
 .entry-base pre code {
@@ -89,7 +140,7 @@
 }
 
 .entry-base kbd {
-  @apply py-05 inline-block rounded border px-1 align-middle font-mono text-xs font-normal shadow;
+  @apply inline-block rounded-sm border border-gray-200 px-1 py-0.5 align-middle font-mono text-xs font-normal shadow-sm;
 }
 
 .entry-base table {
@@ -97,20 +148,22 @@
 }
 
 .entry-base th {
-  @apply border px-3 py-1;
+  @apply border border-gray-200 px-3 py-1;
 }
 
 .entry-base td {
-  @apply border px-3 py-1;
+  @apply border border-gray-200 px-3 py-1;
 }
 
 /* Override pygments style background color. */
 .entry-base .highlight pre {
-  @apply bg-gray-100 !important;
+  @apply bg-gray-100!;
 }
 
 .contents-base {
-  @apply rounded bg-white bg-opacity-90;
+  @apply rounded-sm;
+  /* Preserve v3 sRGB compositing over the background image. */
+  background-color: rgb(255 255 255 / 90%);
 }
 
 .entry-with-side-bar-container {

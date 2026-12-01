@@ -30,22 +30,22 @@
     "zod": "^3.25.42"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/js-yaml": "^4.0.9",
     "@types/node": "^22",
     "@types/react": "^18",
     "@types/react-dom": "^18",
     "@types/react-syntax-highlighter": "^15.5.13",
-    "autoprefixer": "^10",
     "canvas": "^3.2.0",
     "eslint": "^9",
     "eslint-config-next": "^15.3.1",
     "eslint-plugin-blog-local": "file:tools/eslint-plugin-blog-local",
     "js-yaml": "^4.3.2",
     "postcss": "^8",
-    "prettier": "^3.5.3",
-    "prettier-plugin-tailwindcss": "^0.6.11",
+    "prettier": "^3.7.4",
+    "prettier-plugin-tailwindcss": "^0.8.1",
     "sharp": "^0.35.5",
-    "tailwindcss": "^3",
+    "tailwindcss": "^4.3.5",
     "typescript": "5.8.3"
   },
   "overrides": {
@@ -54,7 +54,7 @@
     }
   },
   "volta": {
-    "node": "20.10.0",
+    "node": "20.20.2",
     "npm": "10.2.5"
   }
 }

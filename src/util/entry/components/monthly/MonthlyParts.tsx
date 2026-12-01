@@ -22,7 +22,7 @@ export const MonthlyParts: React.FC<MonthlyPartsProps> = ({
     <div className="m-0 flex justify-end gap-2">
       <select
         name="yearMonth"
-        className="rounded border p-2"
+        className="rounded-sm border border-gray-200 p-2"
         defaultValue={currentYearMonth}
         ref={selectorRef}
       >
@@ -36,7 +36,7 @@ export const MonthlyParts: React.FC<MonthlyPartsProps> = ({
         })}
       </select>
       <button
-        className="rounded border bg-gray-200 p-1"
+        className="rounded-sm border border-gray-200 bg-gray-200 p-1"
         onClick={yearMonthHandler}
       >
         表示
