@@ -17,3 +17,7 @@ updates:
       include: "scope"
     labels:
       - "dependencies"
+    ignore:
+      - dependency-name: "eslint-config-next"
+        update-types:
+          - "version-update:semver-major"
