@@ -9,7 +9,7 @@ const pastDateStringSchema = z.string().transform((dateStr, ctx) => {
   inputtedDate.setHours(0, 0, 0, 0);
   if (inputtedDate > new Date()) {
     ctx.addIssue({
-      code: z.ZodIssueCode.invalid_date,
+      code: "custom",
       message: "Input must be past date.",
     });
     return z.NEVER;
@@ -24,7 +24,7 @@ const descriptionSchema = z.string();
 const createdAtSchema = pastDateStringSchema;
 const updatedAtSchema = pastDateStringSchema.optional();
 const externalLinkSchema = z.object({
-  url: z.string().url(),
+  url: z.url(),
   message: z.string(),
 });
 

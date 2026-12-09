@@ -3,7 +3,7 @@ import { z } from "zod";
 const showDraftArticleParser = z
   .string()
   .transform((envStr) => envStr === "true")
-  .default("false");
+  .default(false);
 
 export class EnvCollector {
   public static instance: EnvCollector | null;
