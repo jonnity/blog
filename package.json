@@ -36,7 +36,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/react-syntax-highlighter": "^15.5.13",
-    "canvas": "^3.2.0",
+    "canvas": "^3.2.4",
     "eslint": "^9",
     "eslint-config-next": "^15.3.1",
     "eslint-plugin-blog-local": "file:tools/eslint-plugin-blog-local",
