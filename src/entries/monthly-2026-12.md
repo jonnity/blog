@@ -133,7 +133,7 @@ https://x.com/jonnied_man/status/2137184039799067055
 
 ### ジャーマンポテト的なポテサラ
 
-```
+```twitter
 https://x.com/jonnied_man/status/2136777063621079047
 ```
 
