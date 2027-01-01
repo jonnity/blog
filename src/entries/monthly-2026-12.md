@@ -1,5 +1,5 @@
 ---
-createdAt: 2026/12/01
+createdAt: 2027/1/1
 title: 月記 (2026年12月)
 description: 2026年12月の活動の振り返り
 tags:
