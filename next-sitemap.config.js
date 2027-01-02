@@ -14,6 +14,20 @@ module.exports = {
     if (isIgnoredPath(path)) {
       return null;
     }
+    const oogiriDoc = path.match(
+      /^\/work\/(oogiri-doc(?:\/(?:terms|privacy))?)\/?$/,
+    );
+    if (oogiriDoc) {
+      const slug = oogiriDoc[1];
+      const filePath = nodePath.resolve(__dirname, "src/works", `${slug}.md`);
+      // 原稿の暦日をそのまま使い、UTC への変換で前日にずれるのを防ぐ。
+      const date = await readLatestDate(filePath);
+      return {
+        loc: `/work/${slug}`,
+        lastmod: date.replaceAll("/", "-"),
+        trailingSlash: false,
+      };
+    }
     return { loc: path, lastmod: await customLastmod(path) };
   },
 };
@@ -52,14 +66,14 @@ const customLastmod = async (path) => {
   return date2yyyymmdd(new Date());
 };
 
-const getLatestDateString = async (filePath) => {
+const readLatestDate = async (filePath) => {
   const mdContents = await fs.readFile(filePath, { encoding: "utf-8" });
-  const parsedData = frontMatter(mdContents);
-  const date = new Date(
-    parsedData.attributes.updatedAt || parsedData.attributes.createdAt,
-  );
-  return date2yyyymmdd(date);
+  const { updatedAt, createdAt } = frontMatter(mdContents).attributes;
+  return updatedAt || createdAt;
 };
+
+const getLatestDateString = async (filePath) =>
+  date2yyyymmdd(new Date(await readLatestDate(filePath)));
 
 const date2yyyymmdd = (date) => {
   return date.toISOString().split("T")[0];
